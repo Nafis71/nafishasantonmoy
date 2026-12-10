@@ -30,4 +30,4 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Security
 
-CI runs [.github/workflows/malware-dropper-guard.yml](.github/workflows/malware-dropper-guard.yml) on push and pull requests to block common supply-chain droppers (suspicious `init` hooks, obfuscated entrypoints, poisoned fonts, etc.).
+CI runs [.github/workflows/malware-dropper-guard.yml](.github/workflows/malware-dropper-guard.yml) on push and pull requests to block common supply-chain droppers (suspicious `init` hooks, obfuscated PostCSS/config payloads, poisoned fonts, etc.).
