@@ -6,8 +6,10 @@ import { projects } from "@/data/projects";
 export default function Projects() {
   return (
     <section id="projects">
-      <div className="eyebrow mono">{"// 03 work"}</div>
-      <ScrambleText text="Shipped. Live. Used." />
+      <Reveal>
+        <div className="eyebrow mono">{"// 03 work"}</div>
+        <ScrambleText text="Shipped. Live. Used." />
+      </Reveal>
 
       <div className="proj-list">
         {projects.map((p, index) => (

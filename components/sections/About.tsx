@@ -2,6 +2,7 @@ import GlassTile from "@/components/ui/GlassTile";
 import CountUp from "@/components/ui/CountUp";
 import ScrambleText from "@/components/ui/ScrambleText";
 import Pill from "@/components/ui/Pill";
+import Reveal from "@/components/ui/Reveal";
 import { skillGroups, stats } from "@/data/skills";
 
 const paragraphs = [
@@ -15,14 +16,16 @@ const paragraphs = [
 export default function About() {
   return (
     <section id="about">
-      <div className="eyebrow mono">{"// 01 about"}</div>
-      <ScrambleText text="Engineering that feels effortless." />
+      <Reveal>
+        <div className="eyebrow mono">{"// 01 about"}</div>
+        <ScrambleText text="Engineering that feels effortless." />
+      </Reveal>
 
-      <div className="about-copy">
+      <Reveal className="about-copy">
         {paragraphs.map((p) => (
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
-      </div>
+      </Reveal>
 
       <div className="bento">
         {stats.map((s) => (
