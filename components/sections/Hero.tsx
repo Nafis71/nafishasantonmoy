@@ -9,7 +9,7 @@ export default function Hero() {
       <span className="hero-side mono" aria-hidden="true">
         {`PORTFOLIO // ${new Date().getFullYear()} // DHAKA`}
       </span>
-      <div>
+      <div data-parallax="-0.05">
         <span className="badge mono">
           <i className="dot" />
           SYSTEM ONLINE · open to work
@@ -59,27 +59,29 @@ export default function Hero() {
       </div>
 
       <div className="stage enter enter-stage">
-        <div className="ring r1" aria-hidden="true">
-          <i />
-        </div>
-        <div className="ring r2" aria-hidden="true">
-          <i />
-        </div>
-        <div className="portrait">
-          <Image
-            src="/hero-portrait.png"
-            alt="Nafis Hasan Tonmoy"
-            width={1043}
-            height={1040}
-            priority
-            className="portrait-img"
-          />
-        </div>
-        <div className="hud-chips mono" aria-hidden="true">
-          <span className="hud-chip chip-1">FLUTTER</span>
-          <span className="hud-chip chip-2">DART</span>
-          <span className="hud-chip chip-3">FIREBASE</span>
-          <span className="hud-chip chip-4">CLEAN ARCH</span>
+        <div className="stage-parallax" data-parallax="0.1">
+          <div className="ring r1" aria-hidden="true">
+            <i />
+          </div>
+          <div className="ring r2" aria-hidden="true">
+            <i />
+          </div>
+          <div className="portrait">
+            <Image
+              src="/hero-portrait.png"
+              alt="Nafis Hasan Tonmoy"
+              width={1043}
+              height={1040}
+              priority
+              className="portrait-img"
+            />
+          </div>
+          <div className="hud-chips mono" aria-hidden="true">
+            <span className="hud-chip chip-1">FLUTTER</span>
+            <span className="hud-chip chip-2">DART</span>
+            <span className="hud-chip chip-3">FIREBASE</span>
+            <span className="hud-chip chip-4">CLEAN ARCH</span>
+          </div>
         </div>
       </div>
 

@@ -949,6 +949,15 @@ html[data-ready="true"] .hero-title .line-inner {
   position: relative;
   min-height: 520px;
 }
+.stage-parallax {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: inherit;
+  will-change: transform;
+}
 .ring {
   position: absolute;
   border-radius: 50%;
@@ -1611,6 +1620,15 @@ footer {
   opacity: 1;
   transform: none;
 }
+.tile.rv {
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.8s ease, transform 0.15s ease-out,
+    border-color 0.3s, box-shadow 0.3s;
+}
+.tile.rv.in {
+  opacity: 1;
+}
 
 /* ---------------------------------- */
 /* Responsive                          */
@@ -1729,6 +1747,9 @@ footer {
   .rv {
     opacity: 1;
     transform: none;
+  }
+  .tile.rv {
+    opacity: 1;
   }
   .hero-title .line-inner {
     transform: none !important;

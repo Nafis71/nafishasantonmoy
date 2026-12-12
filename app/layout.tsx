@@ -7,6 +7,7 @@ import ParticleNetwork from "@/components/background/ParticleNetwork";
 import CursorGlow from "@/components/background/CursorGlow";
 import ScrollProgress from "@/components/interaction/ScrollProgress";
 import MagneticButtons from "@/components/interaction/MagneticButtons";
+import ScrollFX from "@/components/interaction/ScrollFX";
 
 const grotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -125,6 +126,7 @@ export default function RootLayout({
         <CursorGlow />
         <ScrollProgress />
         <MagneticButtons />
+        <ScrollFX />
         {children}
       </body>
     </html>
