@@ -13,6 +13,7 @@ export default function GlassTile({
 
   return (
     <div ref={ref} className={`tile hud ${className}`}>
+      <span className="tile-sheen" aria-hidden="true" />
       {children}
     </div>
   );

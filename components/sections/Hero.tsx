@@ -60,6 +60,12 @@ export default function Hero() {
             className="portrait-img"
           />
         </div>
+        <div className="hud-chips mono" aria-hidden="true">
+          <span className="hud-chip chip-1">FLUTTER</span>
+          <span className="hud-chip chip-2">DART</span>
+          <span className="hud-chip chip-3">FIREBASE</span>
+          <span className="hud-chip chip-4">CLEAN ARCH</span>
+        </div>
       </div>
     </div>
   );

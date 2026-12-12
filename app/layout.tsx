@@ -5,6 +5,8 @@ import BootLoader from "@/components/boot/BootLoader";
 import ScanlineOverlay from "@/components/background/ScanlineOverlay";
 import ParticleNetwork from "@/components/background/ParticleNetwork";
 import CursorGlow from "@/components/background/CursorGlow";
+import ScrollProgress from "@/components/interaction/ScrollProgress";
+import MagneticButtons from "@/components/interaction/MagneticButtons";
 
 const grotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -115,10 +117,14 @@ export default function RootLayout({
         <noscript>
           <style>{`html:not([data-ready]) .enter{opacity:1!important;transform:none!important} #boot{display:none!important} .rv{opacity:1!important;transform:none!important} .hero-title .line-inner{transform:none!important}`}</style>
         </noscript>
+        <div className="aurora" aria-hidden="true" />
         <BootLoader />
         <ScanlineOverlay />
+        <div className="grain" aria-hidden="true" />
         <ParticleNetwork />
         <CursorGlow />
+        <ScrollProgress />
+        <MagneticButtons />
         {children}
       </body>
     </html>

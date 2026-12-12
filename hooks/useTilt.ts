@@ -20,6 +20,8 @@ export function useTilt<T extends HTMLElement>(max = 12) {
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
       el.style.transform = `perspective(700px) rotateX(${-y * max}deg) rotateY(${x * max}deg) translateZ(6px)`;
+      el.style.setProperty("--mx", `${(x + 0.5) * 100}%`);
+      el.style.setProperty("--my", `${(y + 0.5) * 100}%`);
     };
     const leave = () => {
       el.style.transform = "";
