@@ -1,9 +1,14 @@
 import Image from "next/image";
 import TypedLines from "@/components/ui/TypedLines";
+import LocalTime from "@/components/ui/LocalTime";
+import { site } from "@/data/site";
 
 export default function Hero() {
   return (
     <div className="hero">
+      <span className="hero-side mono" aria-hidden="true">
+        {`PORTFOLIO // ${new Date().getFullYear()} // DHAKA`}
+      </span>
       <div>
         <span className="badge mono">
           <i className="dot" />
@@ -41,6 +46,16 @@ export default function Hero() {
             Download Resume ↓
           </a>
         </div>
+        <div className="hero-meta mono">
+          <span>{site.location}</span>
+          <span className="sep" aria-hidden="true" />
+          <LocalTime />
+          <span className="sep" aria-hidden="true" />
+          <span className="available">
+            <i className="dot" />
+            open to work
+          </span>
+        </div>
       </div>
 
       <div className="stage enter enter-stage">
@@ -66,6 +81,11 @@ export default function Hero() {
           <span className="hud-chip chip-3">FIREBASE</span>
           <span className="hud-chip chip-4">CLEAN ARCH</span>
         </div>
+      </div>
+
+      <div className="scroll-hint mono" aria-hidden="true">
+        <span>SCROLL</span>
+        <i />
       </div>
     </div>
   );

@@ -82,9 +82,12 @@ export default function BootLoader() {
         <i />
         <i />
         <i />
-        <b className="mono grad">NHT</b>
+        <b className="mono grad glitch" data-t="NHT">
+          NHT
+        </b>
       </div>
       <div className="meta mono">
+        <div className="boot-cmd">&gt; boot --portfolio --mode=immersive</div>
         <div className="pcrow">
           <span>BOOTING PORTFOLIO.EXE</span>
           <strong>{pct}</strong>
@@ -98,6 +101,7 @@ export default function BootLoader() {
           ))}
         </div>
       </div>
+      <div className="boot-flash" aria-hidden="true" />
       <div className="skip mono">CLICK TO SKIP</div>
     </div>
   );
