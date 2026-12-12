@@ -1,18 +1,21 @@
 import EmailCopy from "@/components/ui/EmailCopy";
+import Reveal from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 
 export default function Contact() {
   return (
     <section id="contact" className="contact">
-      <div className="eyebrow mono">{"// 04 contact"}</div>
-      <h2>
-        Let&apos;s build something <span className="grad">extraordinary.</span>
-      </h2>
-      <p className="contact-sub">
-        Currently available for new opportunities and interesting projects.
-        Feel free to reach out through any of these channels.
-      </p>
-      <div className="btns contact-btns">
+      <Reveal>
+        <div className="eyebrow mono">{"// 04 contact"}</div>
+        <h2>
+          Let&apos;s build something{" "}
+          <span className="grad">extraordinary.</span>
+        </h2>
+        <p className="contact-sub">
+          Currently available for new opportunities and interesting projects.
+          Feel free to reach out through any of these channels.
+        </p>
+        <div className="btns contact-btns">
         <a href={`mailto:${site.email}`} className="btn p">
           Say Hello
         </a>
@@ -53,6 +56,7 @@ export default function Contact() {
         <EmailCopy email={site.email} />
         <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>
       </div>
+      </Reveal>
     </section>
   );
 }

@@ -6,8 +6,10 @@ import { experience } from "@/data/experience";
 export default function Experience() {
   return (
     <section id="experience">
-      <div className="eyebrow mono">{"// 02 experience"}</div>
-      <ScrambleText text="Building, shipping, iterating." />
+      <Reveal>
+        <div className="eyebrow mono">{"// 02 experience"}</div>
+        <ScrambleText text="Building, shipping, iterating." />
+      </Reveal>
 
       <div className="timeline">
         <TimelineProgress />
