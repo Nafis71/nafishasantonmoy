@@ -1,18 +1,23 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import SmoothScrollProvider from "./SmoothScrollProvider";
-import ScrollAnimations from "./ScrollAnimations";
-import InitialReveal from "./InitialReveal";
+import BootLoader from "@/components/boot/BootLoader";
+import ScanlineOverlay from "@/components/background/ScanlineOverlay";
+import ParticleNetwork from "@/components/background/ParticleNetwork";
+import CursorGlow from "@/components/background/CursorGlow";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-grotesk",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 const SITE_URL = "https://nafishasantonmoy.vercel.app";
@@ -63,36 +68,58 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  title: "Nafis Hasan Tonmoy",
+  metadataBase: new URL(SITE_URL),
+  title: "Nafis Hasan Tonmoy — Flutter Developer",
   description:
     "Nafis Hasan Tonmoy — Flutter developer building cross-platform mobile apps in Dhaka, Bangladesh.",
-  metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: "/",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Nafis Hasan Tonmoy — Flutter Developer",
+    description: "Cross-platform mobile apps with Flutter, Dart & Firebase.",
+    url: "/",
+    type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+const initScript = `(function(){try{
+  var d=document.documentElement;
+  d.dataset.mode  = localStorage.getItem('mode')  || 'light';
+  d.dataset.theme = localStorage.getItem('theme') || 'cyber';
+  if (sessionStorage.getItem('booted')) { d.dataset.ready = 'true'; d.dataset.boot = 'skip'; }
+}catch(e){document.documentElement.dataset.mode='light';document.documentElement.dataset.theme='cyber';document.documentElement.dataset.ready='true';document.documentElement.dataset.boot='skip';}})();`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${grotesk.variable} ${mono.variable}`}
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <SmoothScrollProvider>
-          <InitialReveal />
-          <ScrollAnimations />
-          {children}
-        </SmoothScrollProvider>
+      <body>
+        <noscript>
+          <style>{`html:not([data-ready]) .enter{opacity:1!important;transform:none!important} #boot{display:none!important} .rv{opacity:1!important;transform:none!important} .hero-title .line-inner{transform:none!important}`}</style>
+        </noscript>
+        <BootLoader />
+        <ScanlineOverlay />
+        <ParticleNetwork />
+        <CursorGlow />
+        {children}
       </body>
     </html>
   );
