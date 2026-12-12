@@ -27,6 +27,7 @@ export default function Navbar() {
   return (
     <nav className="enter enter-nav" aria-label="Main">
       <a href="#" className="logo mono" aria-label="Nafis Hasan Tonmoy — home">
+        <span className="status-dot" aria-hidden="true" />
         &lt;NHT/&gt;
       </a>
       <div className="links">
