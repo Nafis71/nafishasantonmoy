@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Parallax from "@/components/interaction/Parallax";
 import TypedLines from "@/components/ui/TypedLines";
 import LocalTime from "@/components/ui/LocalTime";
 import { site } from "@/data/site";
@@ -9,7 +10,7 @@ export default function Hero() {
       <span className="hero-side mono" aria-hidden="true">
         {`PORTFOLIO // ${new Date().getFullYear()} // DHAKA`}
       </span>
-      <div data-parallax="-0.05">
+      <Parallax speed={-0.05}>
         <span className="badge mono">
           <i className="dot" />
           SYSTEM ONLINE · open to work
@@ -56,10 +57,10 @@ export default function Hero() {
             open to work
           </span>
         </div>
-      </div>
+      </Parallax>
 
       <div className="stage enter enter-stage">
-        <div className="stage-parallax" data-parallax="0.1">
+        <Parallax className="stage-parallax" speed={0.1}>
           <div className="ring r1" aria-hidden="true">
             <i />
           </div>
@@ -82,7 +83,7 @@ export default function Hero() {
             <span className="hud-chip chip-3">FIREBASE</span>
             <span className="hud-chip chip-4">CLEAN ARCH</span>
           </div>
-        </div>
+        </Parallax>
       </div>
 
       <div className="scroll-hint mono" aria-hidden="true">

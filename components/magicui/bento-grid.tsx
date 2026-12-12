@@ -1,0 +1,12 @@
+import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
+
+export function BentoGrid({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <div className={cn("bento", className)}>{children}</div>;
+}

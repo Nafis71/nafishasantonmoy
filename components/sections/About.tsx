@@ -1,8 +1,11 @@
-import GlassTile from "@/components/ui/GlassTile";
-import CountUp from "@/components/ui/CountUp";
+import { BentoGrid } from "@/components/magicui/bento-grid";
+import { BlurFade } from "@/components/magicui/blur-fade";
+import { MagicCard } from "@/components/magicui/magic-card";
+import { NumberTicker } from "@/components/magicui/number-ticker";
+import { ShimmerButton } from "@/components/magicui/shimmer-button";
+import Parallax from "@/components/interaction/Parallax";
 import ScrambleText from "@/components/ui/ScrambleText";
 import Pill from "@/components/ui/Pill";
-import Reveal from "@/components/ui/Reveal";
 import { skillGroups, stats } from "@/data/skills";
 
 const paragraphs = [
@@ -13,47 +16,99 @@ const paragraphs = [
   "Beyond coding, I enjoy continuously improving my craft, exploring AI-assisted engineering workflows, and building products that solve real problems. My goal is to grow into a senior mobile engineer who builds scalable products used by millions of people.",
 ];
 
+const orbitChips = [
+  { label: "Flutter", className: "orbit-chip-1" },
+  { label: "Riverpod", className: "orbit-chip-2" },
+  { label: "Node.js", className: "orbit-chip-3" },
+  { label: "Firebase", className: "orbit-chip-4" },
+  { label: "Clean Arch", className: "orbit-chip-5" },
+  { label: "Next.js", className: "orbit-chip-6" },
+];
+
 export default function About() {
+  const [lead, ...rest] = paragraphs;
+
   return (
-    <section id="about">
-      <Reveal>
-        <div className="eyebrow mono">{"// 01 about"}</div>
-        <ScrambleText text="Engineering that feels effortless." />
-      </Reveal>
+    <section id="about" className="about-section">
+      <Parallax speed={0.035}>
+        <BlurFade>
+          <div className="eyebrow mono">{"// 01 about"}</div>
+          <ScrambleText text="Engineering that feels effortless." />
+        </BlurFade>
+      </Parallax>
 
-      <Reveal className="about-copy">
-        {paragraphs.map((p) => (
-          <p key={p.slice(0, 24)}>{p}</p>
+      <Parallax className="about-hero" speed={0.055}>
+        <BlurFade className="about-lead" delay={0.05}>
+          <p>{lead}</p>
+        </BlurFade>
+
+        <div className="about-orbit" aria-hidden="true">
+          <div className="orbit-ring orbit-ring-1">
+            <i />
+          </div>
+          <div className="orbit-ring orbit-ring-2">
+            <i />
+          </div>
+          <div className="orbit-ring orbit-ring-3">
+            <i />
+          </div>
+          {orbitChips.map((chip) => (
+            <span key={chip.label} className={`orbit-chip mono ${chip.className}`}>
+              {chip.label}
+            </span>
+          ))}
+          <div className="orbit-core">
+            <span className="mono">&lt;NHT/&gt;</span>
+            <small className="mono">mobile engineer</small>
+          </div>
+        </div>
+      </Parallax>
+
+      <Parallax className="about-log" speed={0.025}>
+        {rest.map((p, i) => (
+          <BlurFade key={p.slice(0, 24)} className="about-log-line" delay={i * 0.06}>
+            <span className="mono about-log-index">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <p>{p}</p>
+          </BlurFade>
         ))}
-      </Reveal>
+      </Parallax>
 
-      <div className="bento">
+      <Parallax speed={0.02}>
+        <BentoGrid>
         {stats.map((s) => (
-          <GlassTile key={s.label}>
-            <CountUp to={s.to} suffix={s.suffix} />
+          <MagicCard key={s.label} className="bento-stat">
+            <NumberTicker
+              value={s.to}
+              suffix={s.suffix}
+              decimals={Number.isInteger(s.to) ? 0 : 1}
+              className="num"
+            />
             <div className="lbl">{s.label}</div>
-          </GlassTile>
+          </MagicCard>
         ))}
 
         {skillGroups.map((group) => (
-          <GlassTile key={group.label} className="w2">
+          <MagicCard key={group.label} className="bento-skills bento-span-2">
             <h3 className="mono">{group.label.toUpperCase()}</h3>
             <div className="pills">
               {group.items.map((item) => (
                 <Pill key={item}>{item}</Pill>
               ))}
             </div>
-          </GlassTile>
+          </MagicCard>
         ))}
 
-        <GlassTile className="w2 tile-cta">
+        <MagicCard className="bento-cta bento-span-2">
           <h3 className="mono">HAVE A PROJECT IN MIND?</h3>
           <p className="lbl">Let&apos;s build it together.</p>
-          <a href="#contact" className="btn p tile-cta-btn">
+          <ShimmerButton href="#contact" className="tile-cta-btn">
             Let&apos;s Talk →
-          </a>
-        </GlassTile>
-      </div>
+          </ShimmerButton>
+        </MagicCard>
+        </BentoGrid>
+      </Parallax>
     </section>
   );
 }

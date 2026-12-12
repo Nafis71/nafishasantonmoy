@@ -1,4 +1,7 @@
-import Reveal from "@/components/ui/Reveal";
+import type { CSSProperties } from "react";
+import { BlurFade } from "@/components/magicui/blur-fade";
+import { MagicCard } from "@/components/magicui/magic-card";
+import Parallax from "@/components/interaction/Parallax";
 import ScrambleText from "@/components/ui/ScrambleText";
 import TimelineProgress from "./TimelineProgress";
 import { experience } from "@/data/experience";
@@ -6,23 +9,33 @@ import { experience } from "@/data/experience";
 export default function Experience() {
   return (
     <section id="experience">
-      <Reveal>
-        <div className="eyebrow mono">{"// 02 experience"}</div>
-        <ScrambleText text="Building, shipping, iterating." />
-      </Reveal>
+      <Parallax speed={0.04}>
+        <BlurFade>
+          <div className="eyebrow mono">{"// 02 experience"}</div>
+          <ScrambleText text="Building, shipping, iterating." />
+        </BlurFade>
+      </Parallax>
+
+      <Parallax className="section-ghost" speed={0.1} ariaHidden>
+        <span className="mono">EXPERIENCE</span>
+      </Parallax>
 
       <div className="timeline">
         <TimelineProgress />
         {experience.map((exp, i) => (
-          <Reveal
+          <div
             key={`${exp.role}-${exp.start}`}
-            className={`tl-item ${i % 2 === 0 ? "rv-left" : "rv-right"}`}
+            className="tl-sticky"
+            style={{ "--i": i } as CSSProperties}
           >
             <div
               className={`tl-node ${exp.end === "Present" ? "tl-node-live" : ""}`}
               aria-hidden="true"
             />
-            <div className="tl-card">
+            <MagicCard className="tl-card tl-card-immersive">
+              <div className="tl-index mono" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </div>
               <div className="tl-top">
                 <h3>{exp.role}</h3>
                 <span className="tl-date mono">
@@ -43,8 +56,8 @@ export default function Experience() {
                 {exp.company}
               </a>
               <p>{exp.summary}</p>
-            </div>
-          </Reveal>
+            </MagicCard>
+          </div>
         ))}
       </div>
     </section>
