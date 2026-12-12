@@ -1,5 +1,6 @@
 import Reveal from "@/components/ui/Reveal";
 import ScrambleText from "@/components/ui/ScrambleText";
+import TimelineProgress from "./TimelineProgress";
 import { experience } from "@/data/experience";
 
 export default function Experience() {
@@ -9,7 +10,7 @@ export default function Experience() {
       <ScrambleText text="Building, shipping, iterating." />
 
       <div className="timeline">
-        <div className="tl-rail" aria-hidden="true" />
+        <TimelineProgress />
         {experience.map((exp, i) => (
           <Reveal
             key={`${exp.role}-${exp.start}`}

@@ -224,6 +224,80 @@ html[data-mode="light"] body {
   background-attachment: fixed;
 }
 
+/* Aurora depth field */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  overflow: hidden;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.aurora::before {
+  top: -20vmax;
+  left: -10vmax;
+  background: radial-gradient(circle at 30% 30%, rgba(var(--rgb), 0.22), transparent 60%);
+  animation: aurora-a 26s ease-in-out infinite alternate;
+}
+.aurora::after {
+  bottom: -25vmax;
+  right: -15vmax;
+  background: radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.18), transparent 60%);
+  animation: aurora-b 32s ease-in-out infinite alternate;
+}
+@keyframes aurora-a {
+  to {
+    transform: translate(20vmax, 10vmax) rotate(40deg);
+  }
+}
+@keyframes aurora-b {
+  to {
+    transform: translate(-18vmax, -8vmax) rotate(-30deg);
+  }
+}
+html[data-mode="light"] .aurora {
+  opacity: 0.75;
+}
+
+/* Film grain */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+html[data-mode="light"] .grain {
+  opacity: 0.035;
+}
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  transform: scaleX(0);
+  transform-origin: left;
+  box-shadow: 0 0 12px rgba(var(--rgb), 0.6);
+  pointer-events: none;
+}
+
 /* ---------------------------------- */
 /* Boot loader                         */
 /* ---------------------------------- */
@@ -691,6 +765,25 @@ html[data-ready="true"] .hero-title .line-inner {
   transition: transform 0.2s, box-shadow 0.2s;
   position: relative;
   display: inline-block;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(130%);
 }
 .btn.p {
   background: linear-gradient(90deg, var(--c1), var(--c2));
@@ -784,6 +877,64 @@ html[data-ready="true"] .hero-title .line-inner {
   pointer-events: none;
 }
 
+/* HUD labels orbiting the portrait */
+.hud-chips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.hud-chip {
+  position: absolute;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  color: var(--muted);
+  border: 1px solid var(--glass-b);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: chip-float 7s ease-in-out infinite;
+  white-space: nowrap;
+}
+.hud-chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c1);
+  box-shadow: 0 0 8px var(--c1);
+}
+.chip-1 {
+  top: 16%;
+  left: 2%;
+  animation-delay: -1s;
+}
+.chip-2 {
+  top: 34%;
+  right: -2%;
+  animation-delay: -3s;
+}
+.chip-3 {
+  bottom: 26%;
+  left: -3%;
+  animation-delay: -5s;
+}
+.chip-4 {
+  bottom: 14%;
+  right: 4%;
+  animation-delay: -2s;
+}
+@keyframes chip-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 /* ---------------------------------- */
 /* Marquee                             */
 /* ---------------------------------- */
@@ -841,6 +992,18 @@ section {
   letter-spacing: 3px;
   text-transform: uppercase;
   margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--c1);
+  transform: rotate(45deg);
+  animation: pulse 1.8s infinite;
+  box-shadow: 0 0 10px rgba(var(--rgb), 0.6);
 }
 h2 {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
@@ -878,6 +1041,22 @@ h2 {
 }
 .tile.w2 {
   grid-column: span 2;
+}
+.tile-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--rgb), 0.18),
+    transparent 60%
+  );
+}
+.tile:hover .tile-sheen {
+  opacity: 1;
 }
 .tile:hover {
   border-color: rgba(var(--rgb), 0.6);
@@ -988,6 +1167,9 @@ html[data-mode="light"] .tile:hover {
     var(--glass-b)
   );
   opacity: 0.7;
+  transform-origin: top;
+  transform: scaleY(0.05);
+  will-change: transform;
 }
 .tl-item {
   position: relative;
@@ -1341,6 +1523,18 @@ footer {
   }
   .glow {
     display: none;
+  }
+  .chip-3,
+  .chip-4 {
+    display: none;
+  }
+  .chip-1 {
+    left: 0;
+    top: 10%;
+  }
+  .chip-2 {
+    right: 0;
+    top: 30%;
   }
   .edu-grid {
     grid-template-columns: 1fr;
