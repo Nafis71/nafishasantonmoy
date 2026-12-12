@@ -1,41 +1,35 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
 export default function TimelineProgress() {
   const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const rail = ref.current;
-    const host = rail?.parentElement;
-    if (!rail || !host) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      rail.style.transform = "scaleY(1)";
-      return;
-    }
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.75", "end 0.25"],
+  });
+  const scaleY = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
+  const smooth = useSpring(scaleY, {
+    stiffness: 140,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = host.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const total = r.height + vh * 0.5;
-      const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / total));
-      rail.style.transform = `scaleY(${0.05 + p * 0.95})`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return <div ref={ref} className="tl-rail" aria-hidden="true" />;
+  return (
+    <motion.div
+      ref={ref}
+      className="tl-rail"
+      style={{ scaleY: reduceMotion ? 1 : smooth }}
+      aria-hidden="true"
+    />
+  );
 }
