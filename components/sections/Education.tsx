@@ -1,9 +1,11 @@
 import Reveal from "@/components/ui/Reveal";
+import SectionGhost from "@/components/ui/SectionGhost";
 import { education } from "@/data/education";
 
 export default function Education() {
   return (
     <section id="education">
+      <SectionGhost text="EDUCATION" />
       <Reveal>
         <div className="eyebrow mono">{"// education"}</div>
         <h2 className="edu-title">Foundations.</h2>

@@ -4,6 +4,7 @@ import { MagicCard } from "@/components/magicui/magic-card";
 import Parallax from "@/components/interaction/Parallax";
 import ScrambleText from "@/components/ui/ScrambleText";
 import TimelineProgress from "./TimelineProgress";
+import SectionGhost from "@/components/ui/SectionGhost";
 import { experience } from "@/data/experience";
 
 export default function Experience() {
@@ -16,9 +17,7 @@ export default function Experience() {
         </BlurFade>
       </Parallax>
 
-      <Parallax className="section-ghost" speed={0.1} ariaHidden>
-        <span className="mono">EXPERIENCE</span>
-      </Parallax>
+      <SectionGhost text="EXPERIENCE" />
 
       <div className="timeline">
         <TimelineProgress />

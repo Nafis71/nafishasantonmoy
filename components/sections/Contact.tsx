@@ -4,11 +4,13 @@ import { MagicCard } from "@/components/magicui/magic-card";
 import { Meteors } from "@/components/magicui/meteors";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import Parallax from "@/components/interaction/Parallax";
+import SectionGhost from "@/components/ui/SectionGhost";
 import { site } from "@/data/site";
 
 export default function Contact() {
   return (
     <section id="contact" className="contact contact-immersive">
+      <SectionGhost text="CONTACT" />
       <Meteors number={18} />
 
       <Parallax speed={0.03}>

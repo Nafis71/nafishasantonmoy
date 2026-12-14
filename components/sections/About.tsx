@@ -5,6 +5,7 @@ import { NumberTicker } from "@/components/magicui/number-ticker";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import Parallax from "@/components/interaction/Parallax";
 import ScrambleText from "@/components/ui/ScrambleText";
+import SectionGhost from "@/components/ui/SectionGhost";
 import Pill from "@/components/ui/Pill";
 import { skillGroups, stats } from "@/data/skills";
 
@@ -30,6 +31,7 @@ export default function About() {
 
   return (
     <section id="about" className="about-section">
+      <SectionGhost text="ABOUT" />
       <Parallax speed={0.035}>
         <BlurFade>
           <div className="eyebrow mono">{"// 01 about"}</div>
@@ -78,7 +80,7 @@ export default function About() {
       <Parallax speed={0.02}>
         <BentoGrid>
         {stats.map((s) => (
-          <MagicCard key={s.label} className="bento-stat">
+          <MagicCard key={s.label} className="bento-stat" tilt>
             <NumberTicker
               value={s.to}
               suffix={s.suffix}
@@ -90,7 +92,7 @@ export default function About() {
         ))}
 
         {skillGroups.map((group) => (
-          <MagicCard key={group.label} className="bento-skills bento-span-2">
+          <MagicCard key={group.label} className="bento-skills bento-span-2" tilt>
             <h3 className="mono">{group.label.toUpperCase()}</h3>
             <div className="pills">
               {group.items.map((item) => (
@@ -100,7 +102,7 @@ export default function About() {
           </MagicCard>
         ))}
 
-        <MagicCard className="bento-cta bento-span-2">
+        <MagicCard className="bento-cta bento-span-2" tilt>
           <h3 className="mono">HAVE A PROJECT IN MIND?</h3>
           <p className="lbl">Let&apos;s build it together.</p>
           <ShimmerButton href="#contact" className="tile-cta-btn">

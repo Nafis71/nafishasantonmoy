@@ -2,8 +2,16 @@
 
 import { useEffect, useRef } from "react";
 
-type P = { x: number; y: number; vx: number; vy: number };
+type Star = {
+  x: number;
+  y: number;
+  r: number;
+  a: number;
+  tw: number;
+  drift: number;
+};
 
+/** Drifting starfield. Theme-tinted sparks mixed with white stars. */
 export default function ParticleNetwork() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -12,103 +20,82 @@ export default function ParticleNetwork() {
     if (!cv) return;
     const ctx = cv.getContext("2d");
     if (!ctx) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const root = document.documentElement;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0;
     let H = 0;
     let raf = 0;
-    let mx = -9999;
-    let my = -9999;
-    let pts: P[] = [];
-
-    const root = document.documentElement;
-    let rgb = "0,229,255";
-    let boost = 1;
+    let mx = 0.5;
+    let stars: Star[] = [];
+    let rgb = "57, 255, 136";
 
     const readTheme = () => {
-      rgb =
-        getComputedStyle(root).getPropertyValue("--rgb").trim() || rgb;
-      boost = root.dataset.mode === "light" ? 1.8 : 1;
+      rgb = getComputedStyle(root).getPropertyValue("--rgb").trim() || rgb;
     };
     readTheme();
     const mo = new MutationObserver(readTheme);
     mo.observe(root, {
       attributes: true,
-      attributeFilter: ["data-mode", "data-theme"],
+      attributeFilter: ["data-theme"],
     });
 
     const resize = () => {
-      W = cv.width = window.innerWidth;
-      H = cv.height = window.innerHeight;
-      const count = Math.min(90, Math.floor((W * H) / 18000));
-      pts = Array.from({ length: count }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      cv.width = Math.floor(W * dpr);
+      cv.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(220, Math.floor((W * H) / 12000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() < 0.08 ? 1.5 + Math.random() * 1.1 : 0.4 + Math.random() * 0.9,
+        a: 0.25 + Math.random() * 0.75,
+        tw: Math.random() * Math.PI * 2,
+        drift: 0.15 + Math.random() * 0.55,
       }));
     };
 
     const onMove = (e: PointerEvent) => {
-      mx = e.clientX;
-      my = e.clientY;
+      mx = e.clientX / W;
+    };
+
+    const draw = (t: number) => {
+      const parX = reduce ? 0 : (mx - 0.5) * 14;
+      ctx.clearRect(0, 0, W, H);
+
+      for (const s of stars) {
+        const y = ((s.y + (reduce ? 0 : t * 0.000008 * s.drift)) % 1) * H;
+        const x = s.x * W + parX * s.drift;
+        const tw = reduce ? 1 : 0.55 + 0.45 * Math.sin(t * 0.0015 + s.tw);
+        const alpha = s.a * tw;
+        ctx.fillStyle =
+          s.r > 1.6 ? `rgba(${rgb}, ${alpha * 0.85})` : `rgba(236, 242, 255, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(x, y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     };
 
     resize();
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onMove);
+    if (!reduce) window.addEventListener("pointermove", onMove);
 
-    const tick = () => {
-      ctx.clearRect(0, 0, W, H);
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > W) a.vx *= -1;
-        if (a.y < 0 || a.y > H) a.vy *= -1;
-
-        const dm = Math.hypot(a.x - mx, a.y - my);
-        if (dm < 140 && dm > 0) {
-          a.x += ((a.x - mx) / dm) * 1.2;
-          a.y += ((a.y - my) / dm) * 1.2;
-        }
-
-        ctx.fillStyle = `rgba(${rgb},.8)`;
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, 1.6, 0, 6.3);
-        ctx.fill();
-
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) {
-            ctx.strokeStyle = `rgba(${rgb},${0.22 * boost * (1 - d / 130)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-
-        if (dm < 180 && dm > 0) {
-          ctx.strokeStyle = `rgba(${rgb},${0.35 * boost * (1 - dm / 180)})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mx, my);
-          ctx.stroke();
-        }
-      }
-      raf = requestAnimationFrame(tick);
+    const loop = (t: number) => {
+      draw(t);
+      raf = requestAnimationFrame(loop);
     };
+
+    if (reduce) draw(0);
+    else raf = requestAnimationFrame(loop);
 
     const onVis = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden) raf = requestAnimationFrame(tick);
+      if (!document.hidden && !reduce) raf = requestAnimationFrame(loop);
     };
-
     document.addEventListener("visibilitychange", onVis);
-    raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);

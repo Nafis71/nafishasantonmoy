@@ -93,10 +93,10 @@ export const viewport: Viewport = {
 
 const initScript = `(function(){try{
   var d=document.documentElement;
-  d.dataset.mode  = localStorage.getItem('mode')  || 'light';
-  d.dataset.theme = localStorage.getItem('theme') || 'cyber';
+  d.dataset.mode = 'dark';
+  d.dataset.theme = localStorage.getItem('theme') || 'matrix';
   if (sessionStorage.getItem('booted')) { d.dataset.ready = 'true'; d.dataset.boot = 'skip'; }
-}catch(e){document.documentElement.dataset.mode='light';document.documentElement.dataset.theme='cyber';document.documentElement.dataset.ready='true';document.documentElement.dataset.boot='skip';}})();`;
+}catch(e){document.documentElement.dataset.mode='dark';document.documentElement.dataset.theme='matrix';document.documentElement.dataset.ready='true';document.documentElement.dataset.boot='skip';}})();`;
 
 export default function RootLayout({
   children,
@@ -104,6 +104,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-mode="dark"
+      data-theme="matrix"
       suppressHydrationWarning
       className={`${grotesk.variable} ${mono.variable}`}
     >
